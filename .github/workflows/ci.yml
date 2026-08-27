@@ -11,7 +11,7 @@ on:
 
 env:
   REGISTRY: ghcr.io
-  IMAGE_OWNER: ${{ github.repository_owner }}
+  IMAGE_OWNER: ap89-24
 
 jobs:
 
@@ -95,6 +95,9 @@ jobs:
       contents: read
       packages: write
 
+    env:
+      IMAGE_OWNER: ap89-24
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -109,21 +112,21 @@ jobs:
       - name: Build frontend image
         run: |
           docker build \
-            -t ghcr.io/${{ github.repository_owner }}/expense-tracker-frontend:latest \
+            -t ghcr.io/${{ env.IMAGE_OWNER }}/expense-tracker-frontend:latest \
             ./frontend
 
       - name: Build backend image
         run: |
           docker build \
-            -t ghcr.io/${{ github.repository_owner }}/expense-tracker-backend:latest \
+            -t ghcr.io/${{ env.IMAGE_OWNER }}/expense-tracker-backend:latest \
             ./backend
 
       - name: Push frontend image
         run: |
           docker push \
-            ghcr.io/${{ github.repository_owner }}/expense-tracker-frontend:latest
+            ghcr.io/${{ env.IMAGE_OWNER }}/expense-tracker-frontend:latest
 
       - name: Push backend image
         run: |
           docker push \
-            ghcr.io/${{ github.repository_owner }}/expense-tracker-backend:latest
+            ghcr.io/${{ env.IMAGE_OWNER }}/expense-tracker-backend:latest
