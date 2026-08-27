@@ -37,7 +37,7 @@ const TransactionInfoCard = ({
 
       <div className="flex items-center gap-2">
       {!hideDeleteBtn && (
-        <button className="text-slate-400 hover:text-rose-400 opacity-70 hover:opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-all cursor-pointer"
+        <button className="text-slate-400 hover:text-rose-400 opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-all cursor-pointer"
         onClick={onDelete}>
         <LuTrash2 size={18} />
         </button>
