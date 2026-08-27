@@ -14,7 +14,7 @@ const app = express();
 //Middleware to handle CORS 
 app.use(
     cors({
-        origin: [process.env.CLIENT_URL, "https://managementtracker.netlify.app", "http://localhost:5173"].filter(Boolean),
+        origin: [process.env.CLIENT_URL, "https://managementtracker.netlify.app", "http://localhost:5173", "http://localhost:8080"].filter(Boolean),
         methods: ["GET", "POST", "PUT", "DELETE"],
         allowedHeaders: ["Content-Type", "Authorization"],
     })
