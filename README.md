@@ -7,10 +7,10 @@ Expense Tracker is a premium, full-stack personal finance management web applica
 ## 📸 Visual Gallery
 
 ### Interactive Dashboard
-![Dashboard UI Mockup](file:///C:/Users/aman0/.gemini/antigravity-ide/brain/d4d05652-ab8e-4c3c-9e02-1dfae71c294f/dashboard_mockup_1787862061398.png)
+![Dashboard UI Mockup](images/dashboard_mockup.png)
 
 ### Authentication Flow
-![Authentication UI Mockup](file:///C:/Users/aman0/.gemini/antigravity-ide/brain/d4d05652-ab8e-4c3c-9e02-1dfae71c294f/login_page_mockup_1787862078967.png)
+![Authentication UI Mockup](images/login_page_mockup.png)
 
 ---
 
