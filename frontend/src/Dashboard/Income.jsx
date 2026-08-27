@@ -1,10 +1,8 @@
 import React, { useEffect, useState } from 'react'
 import DashboardLayout from '../components/layout/DashboardLayout'
 import IncomeOverview from '../components/Income/IncomeOverview';
-import { data } from 'react-router-dom';
 import axiosInstance from '../utils/axiosInstance';
 import { API_PATHS } from '../utils/apiPaths';
-import { MdOutlineAddLocationAlt } from 'react-icons/md';
 import Modal from '../components/Modal';
 import AddIncomeForm from '../components/Income/AddIncomeForm';
 import toast from 'react-hot-toast';
