@@ -38,15 +38,15 @@ const ProfilePhotoSelector = ({image , setImage}) => {
       />
 
       {!image ? (
-        <div className="w-20 h-20 flex items-center justify-center bg-slate-800 border border-white/5 rounded-full relative">
-        <LuUser className="text-4xl text-slate-300" />
+        <div className="w-20 h-20 flex items-center justify-center bg-white/[0.02] border border-white/10 rounded-full relative group hover:border-[#ff6b35]/30 transition-all duration-300 shadow-lg shadow-black/25">
+        <LuUser className="text-3xl text-slate-400 group-hover:text-slate-200 transition-colors" />
 
         <button
         type="button"
-        className="w-8 h-8 flex items-center justify-center bg-gradient-to-r from-[#ff6b35] to-[#ffb703] text-[#0b090a] rounded-full absolute -bottom-1 -right-1 cursor-pointer shadow-md shadow-[#ff6b35]/10"
+        className="w-8 h-8 flex items-center justify-center bg-gradient-to-r from-[#ff6b35] to-[#ffb703] text-[#0b090a] rounded-full absolute -bottom-1 -right-1 cursor-pointer shadow-md shadow-[#ff6b35]/25 hover:scale-105 active:scale-95 transition-all"
         onClick={onChooseFile}
         >
-         <LuUpload size={14}/>   
+         <LuUpload size={13}/>   
         </button>
         </div>
       ) : (
@@ -54,14 +54,14 @@ const ProfilePhotoSelector = ({image , setImage}) => {
         <img
         src={previewUrl}
         alt="profile photo"
-        className="w-20 h-20 rounded-full object-cover border-2 border-[#ff6b35]"
+        className="w-20 h-20 rounded-full object-cover border border-[#ff6b35]/85 shadow-lg shadow-black/25"
         />
         <button
         type="button"
-        className="w-8 h-8 flex items-center justify-center bg-rose-500 hover:bg-rose-600 text-white rounded-full absolute -bottom-1 -right-1 cursor-pointer transition-colors shadow-md"
+        className="w-8 h-8 flex items-center justify-center bg-rose-500 hover:bg-rose-600 text-white rounded-full absolute -bottom-1 -right-1 cursor-pointer transition-all hover:scale-105 active:scale-95 shadow-md shadow-rose-500/25"
         onClick={handleRemoveImage}
         >
-        <LuTrash size={14} />
+        <LuTrash size={13} />
         </button>
         </div>
       )}

@@ -60,13 +60,21 @@ const Login = () => {
 
   return (
    <AuthLayout>
-    <div className="flex h-[calc(100vh-80px)] items-center justify-center">
-      <div className="w-full max-w-md p-6 md:p-8 card animate-item">
-        <h3 className="text-2xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-[#ff6b35] to-[#ffb703] mb-2 animate-item">
+    <div className="relative w-full max-w-md mx-auto animate-item">
+      {/* Decorative Card Glow Backlight - adds colorful glowing aura behind the card on mobile */}
+      <div className="absolute inset-0 bg-gradient-to-tr from-[#ff6b35]/20 to-[#ffb703]/20 rounded-2xl blur-3xl opacity-40 pointer-events-none -z-10 animate-pulse-slow" />
+      
+      {/* Premium Floating Badge */}
+      <div className="absolute -top-3 -right-3 bg-gradient-to-r from-[#ff6b35] to-[#ffb703] text-black font-black text-[9px] px-2.5 py-1 rounded-full shadow-lg shadow-[#ff6b35]/30 uppercase tracking-widest animate-pulse z-20">
+        Secure Access
+      </div>
+
+      <div className="w-full card p-8 sm:p-10">
+        <h3 className="text-2xl sm:text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-[#ff6b35] to-[#ffb703] mb-1.5 animate-item">
              Welcome Back
         </h3>
-        <p className="text-sm text-slate-400 mb-6 font-medium animate-item">
-          Please enter your details to log in
+        <p className="text-sm text-slate-400 mb-8 font-medium animate-item">
+          Please enter your details to log in to your account
         </p>
 
         <form onSubmit={handleLogin}>
@@ -79,25 +87,25 @@ const Login = () => {
             type="text"
             />
           </div>
-          <div className="animate-item">
+          <div className="animate-item mt-4">
             <Input
             value={password}
             onChange={({target}) => setPassword(target.value)}
             label="Password"
-            placeholder="Min 8 Character"
+            placeholder="Min 8 Characters"
             type="password"
             />
           </div>
 
-          {error && <p className="text-red-500 text-xs pb-2.5 animate-item">{error}</p>}
+          {error && <p className="text-rose-500 text-xs font-semibold pt-3.5 animate-item">{error}</p>}
 
-          <div className="animate-item">
-            <button type="Submit" className="btn-primary mt-2">
+          <div className="animate-item mt-6">
+            <button type="Submit" className="btn-primary">
               LOGIN
             </button>
           </div>
 
-          <p className="text-[13px] text-slate-400 mt-4 text-center font-medium animate-item">
+          <p className="text-[13px] text-slate-400 mt-5 text-center font-medium animate-item">
             Don't have an account?{" "}
             <Link className="font-bold text-[#ff6b35] hover:text-[#ffb703] underline transition-colors" to="/signup">
             SignUp

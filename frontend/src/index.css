@@ -32,15 +32,56 @@
 }
 
 .input-box {
-    @apply w-full flex justify-between gap-3 text-sm text-slate-100 bg-white/[0.02] backdrop-blur-xl rounded-xl px-4 py-3 mb-4 mt-3 border border-white/[0.08] outline-none focus:border-[#ff6b35]/50 focus:ring-2 focus:ring-[#ff6b35]/10 placeholder-slate-500 transition-all duration-300;
+    @apply w-full flex justify-between gap-3 text-sm text-slate-100 bg-white/[0.015] backdrop-blur-xl rounded-xl px-4 py-3.5 mb-4 mt-2.5 border border-white/[0.08] outline-none transition-all duration-300;
+}
+
+.input-box:focus-within {
+    border-color: rgba(255, 107, 53, 0.5);
+    box-shadow: 0 0 25px rgba(255, 107, 53, 0.12), inset 0 1px 1px rgba(255, 255, 255, 0.05);
+    background-color: rgba(255, 255, 255, 0.04);
 }
 
 .btn-primary {
-    @apply w-full text-sm font-bold text-[#0b090a] bg-gradient-to-r from-[#ff6b35] to-[#ffb703] hover:opacity-90 transition-all duration-300 p-[12px] rounded-xl my-1 shadow-lg shadow-[#ff6b35]/15 cursor-pointer;
+    @apply w-full text-sm font-bold text-[#0b090a] bg-gradient-to-r from-[#ff6b35] to-[#ffb703] hover:opacity-95 hover:scale-[1.01] transition-all duration-300 p-[12px] rounded-xl my-1 shadow-lg shadow-[#ff6b35]/25 cursor-pointer active:scale-[0.99];
 }
 
 .card {
-    @apply bg-white/[0.02] backdrop-blur-xl p-6 rounded-2xl border border-white/[0.08] shadow-2xl shadow-black/40 hover:border-[#ff6b35]/20 hover:shadow-[0_0_30px_rgba(255,107,53,0.04)] transition-all duration-300;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.04) 0%, rgba(255, 255, 255, 0.01) 100%);
+    backdrop-filter: blur(30px);
+    -webkit-backdrop-filter: blur(30px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 
+        0 25px 60px rgba(0, 0, 0, 0.65),
+        inset 0 1px 1px rgba(255, 255, 255, 0.08);
+    position: relative;
+    @apply p-6 rounded-2xl transition-all duration-300;
+}
+
+.card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 12%;
+    right: 12%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255, 107, 53, 0.5), rgba(255, 183, 3, 0.5), transparent);
+    pointer-events: none;
+    transition: all 0.3s ease;
+}
+
+.card:hover {
+    border-color: rgba(255, 107, 53, 0.25);
+    box-shadow: 
+        0 35px 70px rgba(0, 0, 0, 0.75),
+        0 0 45px rgba(255, 107, 53, 0.08),
+        inset 0 1px 1px rgba(255, 255, 255, 0.15);
+    transform: translateY(-2px);
+}
+
+.card:hover::before {
+    left: 5%;
+    right: 5%;
+    background: linear-gradient(90deg, transparent, rgba(255, 107, 53, 0.8), rgba(255, 183, 3, 0.8), transparent);
 }
 
 .card-btn {
@@ -53,6 +94,46 @@
 
 .add-btn-fill {
     @apply text-[#0b090a] bg-gradient-to-r from-[#ff6b35] to-[#ffb703] border-none hover:opacity-90 shadow-md shadow-[#ff6b35]/10;
+}
+
+/* Animations for premium layouts */
+@keyframes float-slow {
+    0%, 100% {
+        transform: translateY(0px) scale(1);
+    }
+    50% {
+        transform: translateY(-24px) scale(1.06);
+    }
+}
+
+@keyframes float-reverse {
+    0%, 100% {
+        transform: translateY(0px) scale(1.06);
+    }
+    50% {
+        transform: translateY(24px) scale(1);
+    }
+}
+
+@keyframes pulse-slow {
+    0%, 100% {
+        opacity: 0.2;
+    }
+    50% {
+        opacity: 0.35;
+    }
+}
+
+.animate-float-1 {
+    animation: float-slow 9s ease-in-out infinite;
+}
+
+.animate-float-2 {
+    animation: float-reverse 13s ease-in-out infinite;
+}
+
+.animate-pulse-slow {
+    animation: pulse-slow 6s ease-in-out infinite;
 }
 
 /* Lenis Smooth Scroll Configuration */
