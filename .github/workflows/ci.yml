@@ -86,6 +86,8 @@ jobs:
     name: Build and Push Docker Images
     runs-on: ubuntu-latest
 
+    if: github.event_name == 'push'
+
     needs:
       - frontend
       - backend
@@ -94,9 +96,6 @@ jobs:
     permissions:
       contents: read
       packages: write
-
-    env:
-      IMAGE_OWNER: ap89-24
 
     steps:
       - name: Checkout repository
@@ -112,21 +111,117 @@ jobs:
       - name: Build frontend image
         run: |
           docker build \
+            -t ghcr.io/${{ env.IMAGE_OWNER }}/expense-tracker-frontend:${{ github.sha }} \
             -t ghcr.io/${{ env.IMAGE_OWNER }}/expense-tracker-frontend:latest \
             ./frontend
 
       - name: Build backend image
         run: |
           docker build \
+            -t ghcr.io/${{ env.IMAGE_OWNER }}/expense-tracker-backend:${{ github.sha }} \
             -t ghcr.io/${{ env.IMAGE_OWNER }}/expense-tracker-backend:latest \
             ./backend
 
       - name: Push frontend image
         run: |
           docker push \
+            ghcr.io/${{ env.IMAGE_OWNER }}/expense-tracker-frontend:${{ github.sha }}
+
+          docker push \
             ghcr.io/${{ env.IMAGE_OWNER }}/expense-tracker-frontend:latest
 
       - name: Push backend image
         run: |
           docker push \
+            ghcr.io/${{ env.IMAGE_OWNER }}/expense-tracker-backend:${{ github.sha }}
+
+          docker push \
             ghcr.io/${{ env.IMAGE_OWNER }}/expense-tracker-backend:latest
+
+
+  deploy:
+    name: Deploy to Kubernetes
+    runs-on: ubuntu-latest
+
+    if: github.event_name == 'push'
+
+    needs:
+      - docker-publish
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Configure SSH
+        run: |
+          mkdir -p ~/.ssh
+
+          echo "${{ secrets.EC2_SSH_KEY }}" > ~/.ssh/expense-tracker
+
+          chmod 600 ~/.ssh/expense-tracker
+
+          ssh-keyscan -H "${{ secrets.EC2_HOST }}" >> ~/.ssh/known_hosts
+
+      - name: Copy Kubernetes manifests
+        run: |
+          scp -i ~/.ssh/expense-tracker \
+            -r expense-tracker-k8s \
+            ${{ secrets.EC2_USER }}@${{ secrets.EC2_HOST }}:/home/${{ secrets.EC2_USER }}/
+
+      - name: Deploy to K3s
+        run: |
+          ssh -i ~/.ssh/expense-tracker \
+            ${{ secrets.EC2_USER }}@${{ secrets.EC2_HOST }} << EOF
+
+          set -e
+
+          echo "Applying Kubernetes manifests..."
+
+          sudo kubectl apply \
+            -f /home/${{ secrets.EC2_USER }}/expense-tracker-k8s/ \
+            -n expense-tracker
+
+          echo "Updating backend image..."
+
+          sudo kubectl set image deployment/expense-backend \
+            backend=ghcr.io/${{ env.IMAGE_OWNER }}/expense-tracker-backend:${{ github.sha }} \
+            -n expense-tracker
+
+          echo "Updating frontend image..."
+
+          sudo kubectl set image deployment/expense-frontend \
+            frontend=ghcr.io/${{ env.IMAGE_OWNER }}/expense-tracker-frontend:${{ github.sha }} \
+            -n expense-tracker
+
+          echo "Waiting for backend rollout..."
+
+          sudo kubectl rollout status \
+            deployment/expense-backend \
+            -n expense-tracker \
+            --timeout=120s
+
+          echo "Waiting for frontend rollout..."
+
+          sudo kubectl rollout status \
+            deployment/expense-frontend \
+            -n expense-tracker \
+            --timeout=120s
+
+          echo "Deployment successful!"
+
+          echo "Pods:"
+
+          sudo kubectl get pods \
+            -n expense-tracker
+
+          echo "Services:"
+
+          sudo kubectl get svc \
+            -n expense-tracker
+
+          echo "HPA:"
+
+          sudo kubectl get hpa \
+            -n expense-tracker
+
+          EOF       
