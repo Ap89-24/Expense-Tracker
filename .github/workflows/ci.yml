@@ -176,49 +176,54 @@ jobs:
       - name: Deploy to K3s
         run: |
           ssh -i ~/.ssh/expense-tracker \
-            ${{ secrets.EC2_USER }}@${{ secrets.EC2_HOST }} << EOF
-          set -e
+            ${{ secrets.EC2_USER }}@${{ secrets.EC2_HOST }} \
+            "set -e
 
-          echo "Applying Kubernetes manifests..."
+            echo 'Applying Kubernetes manifests...'
 
-          sudo kubectl apply \
-            -f /home/${{ secrets.EC2_USER }}/expense-tracker-k8s/ \
-            -n expense-tracker
+            sudo kubectl apply \
+              -f /home/${{ secrets.EC2_USER }}/expense-tracker-k8s/ \
+              -n expense-tracker
 
-          echo "Updating backend image..."
+            echo 'Updating backend image...'
 
-          sudo kubectl set image deployment/expense-backend \
-            backend=ghcr.io/${{ env.IMAGE_OWNER }}/expense-tracker-backend:${{ github.sha }} \
-            -n expense-tracker
+            sudo kubectl set image deployment/expense-backend \
+              backend=ghcr.io/${{ env.IMAGE_OWNER }}/expense-tracker-backend:${{ github.sha }} \
+              -n expense-tracker
 
-          echo "Updating frontend image..."
+            echo 'Updating frontend image...'
 
-          sudo kubectl set image deployment/expense-frontend \
-            frontend=ghcr.io/${{ env.IMAGE_OWNER }}/expense-tracker-frontend:${{ github.sha }} \
-            -n expense-tracker
+            sudo kubectl set image deployment/expense-frontend \
+              frontend=ghcr.io/${{ env.IMAGE_OWNER }}/expense-tracker-frontend:${{ github.sha }} \
+              -n expense-tracker
 
-          echo "Waiting for backend rollout..."
+            echo 'Waiting for backend rollout...'
 
-          sudo kubectl rollout status \
-            deployment/expense-backend \
-            -n expense-tracker \
-            --timeout=120s
+            sudo kubectl rollout status \
+              deployment/expense-backend \
+              -n expense-tracker \
+              --timeout=120s
 
-          echo "Waiting for frontend rollout..."
+            echo 'Waiting for frontend rollout...'
 
-          sudo kubectl rollout status \
-            deployment/expense-frontend \
-            -n expense-tracker \
-            --timeout=120s
+            sudo kubectl rollout status \
+              deployment/expense-frontend \
+              -n expense-tracker \
+              --timeout=120s
 
-          echo "Deployment successful!"
+            echo 'Deployment successful!'
 
-          echo "Pods:"
-          sudo kubectl get pods -n expense-tracker
+            echo 'Pods:'
 
-          echo "Services:"
-          sudo kubectl get svc -n expense-tracker
+            sudo kubectl get pods \
+              -n expense-tracker
 
-          echo "HPA:"
-          sudo kubectl get hpa -n expense-tracker
-          EOF       
+            echo 'Services:'
+
+            sudo kubectl get svc \
+              -n expense-tracker
+
+            echo 'HPA:'
+
+            sudo kubectl get hpa \
+              -n expense-tracker"      
