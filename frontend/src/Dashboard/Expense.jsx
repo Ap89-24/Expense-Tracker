@@ -75,7 +75,7 @@ const Expense = () => {
 
       const { budgetWarning } = response.data;
       if (budgetWarning && budgetWarning.exceeded) {
-        toast((t) => (
+        toast(() => (
           <div className="flex flex-col gap-1">
             <span className="font-bold text-rose-500 flex items-center gap-1">⚠️ Budget Exceeded!</span>
             <span className="text-xs text-slate-300">
@@ -92,7 +92,7 @@ const Expense = () => {
           }
         });
       } else if (budgetWarning && budgetWarning.percentUsed >= 80) {
-        toast((t) => (
+        toast(() => (
           <div className="flex flex-col gap-1">
             <span className="font-bold text-amber-500 flex items-center gap-1">⚠️ Approaching Budget Limit</span>
             <span className="text-xs text-slate-300">
@@ -167,6 +167,7 @@ const Expense = () => {
     fetchExpenseDetails();
     return () => {
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
     
   return (

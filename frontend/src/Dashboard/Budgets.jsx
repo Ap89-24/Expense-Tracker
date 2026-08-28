@@ -84,6 +84,7 @@ const Budgets = () => {
 
   useEffect(() => {
     fetchBudgets();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   // Aggregated analytics for header cards
@@ -172,18 +173,15 @@ const Budgets = () => {
               // Determine visual color states
               let progressColor = "bg-emerald-500";
               let textStatusColor = "text-emerald-400";
-              let glowColor = "shadow-emerald-500/10";
               let borderHighlight = "hover:border-emerald-500/20";
 
               if (percent >= 80 && percent <= 100) {
                 progressColor = "bg-amber-500";
                 textStatusColor = "text-amber-400";
-                glowColor = "shadow-amber-500/10";
                 borderHighlight = "hover:border-amber-500/20";
               } else if (percent > 100) {
                 progressColor = "bg-rose-500";
                 textStatusColor = "text-rose-400";
-                glowColor = "shadow-rose-500/10";
                 borderHighlight = "hover:border-rose-500/20";
               }
 
