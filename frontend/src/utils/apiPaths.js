@@ -31,4 +31,7 @@ export const API_PATHS = {
         SET: "/api/v1/budget/set",
         DELETE_BUDGET: (budgetId) => `/api/v1/budget/${budgetId}`,
     },
+    AI: {
+        GET_INSIGHTS: "/api/v1/ai/insights",
+    },
 }
