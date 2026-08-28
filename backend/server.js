@@ -8,6 +8,7 @@ const incomeRoutes = require("./routes/incomeRoutes");
 const expenseRoutes = require("./routes/expenseRoutes");
 const dashboardRoutes = require("./routes/dashboardRoutes");
 const budgetRoutes = require("./routes/budgetRoutes");
+const aiRoutes = require("./routes/aiRoutes");
 
 const app = express();
 
@@ -30,6 +31,7 @@ app.use("/api/v1/income" , incomeRoutes);
 app.use("/api/v1/expense" , expenseRoutes);
 app.use("/api/v1/dashboard" , dashboardRoutes);
 app.use("/api/v1/budget" , budgetRoutes);
+app.use("/api/v1/ai" , aiRoutes);
 
 //Server upload folder
 app.use("/uploads" , express.static(path.join(__dirname , "uploads")));
