@@ -67,6 +67,7 @@ import SignUp from "./pages/Auth/SignUp.jsx";
 import Home from "./Dashboard/Home.jsx";
 import Income from "./Dashboard/Income.jsx";
 import Expense from "./Dashboard/Expense.jsx";
+import Budgets from "./Dashboard/Budgets.jsx";
 import UserProvider from "./context/UserContext.jsx";
 import { Toaster } from "react-hot-toast";
 
@@ -303,6 +304,14 @@ const RoutesWithTransitions = () => {
           element={
             <GsapTransition transitionType="fade-slide">
               <Expense />
+            </GsapTransition>
+          }
+        />
+        <Route
+          path="/budgets"
+          element={
+            <GsapTransition transitionType="scale-up">
+              <Budgets />
             </GsapTransition>
           }
         />

@@ -63,7 +63,7 @@ const Expense = () => {
     }
 
     try {
-      await axiosInstance.post(API_PATHS.EXPENSE.ADD_EXPENSE , {
+      const response = await axiosInstance.post(API_PATHS.EXPENSE.ADD_EXPENSE , {
         category,
         amount,
         date,
@@ -72,13 +72,53 @@ const Expense = () => {
       console.log(API_PATHS.EXPENSE.ADD_EXPENSE);
 
       setOpenAddExpenseModal(false);
-      toast.success("Expense added successfully");
+
+      const { budgetWarning } = response.data;
+      if (budgetWarning && budgetWarning.exceeded) {
+        toast((t) => (
+          <div className="flex flex-col gap-1">
+            <span className="font-bold text-rose-500 flex items-center gap-1">⚠️ Budget Exceeded!</span>
+            <span className="text-xs text-slate-300">
+              You spent <strong>₹{budgetWarning.spent}</strong> of your <strong>₹{budgetWarning.limit}</strong> budget for <strong className="capitalize">{category}</strong>.
+            </span>
+          </div>
+        ), {
+          duration: 7000,
+          style: {
+            background: "#1c1917",
+            color: "#f8fafc",
+            border: "1px solid rgba(239, 68, 68, 0.3)",
+            borderRadius: "12px",
+          }
+        });
+      } else if (budgetWarning && budgetWarning.percentUsed >= 80) {
+        toast((t) => (
+          <div className="flex flex-col gap-1">
+            <span className="font-bold text-amber-500 flex items-center gap-1">⚠️ Approaching Budget Limit</span>
+            <span className="text-xs text-slate-300">
+              You have used <strong>{budgetWarning.percentUsed.toFixed(0)}%</strong> (₹{budgetWarning.spent}/₹{budgetWarning.limit}) of your <strong className="capitalize">{category}</strong> budget.
+            </span>
+          </div>
+        ), {
+          duration: 7000,
+          style: {
+            background: "#1c1917",
+            color: "#f8fafc",
+            border: "1px solid rgba(245, 158, 11, 0.3)",
+            borderRadius: "12px",
+          }
+        });
+      } else {
+        toast.success("Expense added successfully");
+      }
+
       fetchExpenseDetails();
     } catch (error) {
       console.error(
         "Error adding expense",
         error.response?.data?.message || error.message
       );
+      toast.error(error.response?.data?.message || "Failed to add expense");
     }
   };
 

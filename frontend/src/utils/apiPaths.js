@@ -26,4 +26,9 @@ export const API_PATHS = {
     IMAGE: {
         UPLOAD_IMAGE: "/api/v1/auth/upload-image",
     },
+    BUDGET: {
+        GET_ALL: "/api/v1/budget/list",
+        SET: "/api/v1/budget/set",
+        DELETE_BUDGET: (budgetId) => `/api/v1/budget/${budgetId}`,
+    },
 }
