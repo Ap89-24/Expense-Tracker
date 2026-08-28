@@ -1,5 +1,7 @@
+const mongoose = require("mongoose");
 const xlsx = require("xlsx");
 const Expense = require("../models/Expense");
+const Budget = require("../models/Budget");
 
 
 // Add expense Source...
@@ -18,15 +20,60 @@ exports.addExpense = async (req , res) => {
         const newExpense = new Expense({
             userId,
             icon,
-            category,
-            amount,
+            category: category.trim(),
+            amount: Number(amount),
             date: new Date(date)
         });
 
-        await  newExpense.save();
-        res.status(200).json(newExpense)
+        await newExpense.save();
+
+        // Check if user has a budget for this category
+        const budget = await Budget.findOne({ userId, category: category.trim() });
+        let budgetWarning = null;
+
+        if (budget) {
+            // Calculate total spent in the current month for this category
+            const startOfMonth = new Date();
+            startOfMonth.setDate(1);
+            startOfMonth.setHours(0, 0, 0, 0);
+
+            const endOfMonth = new Date();
+            endOfMonth.setMonth(endOfMonth.getMonth() + 1);
+            endOfMonth.setDate(0);
+            endOfMonth.setHours(23, 59, 59, 999);
+
+            const monthlyExpenses = await Expense.aggregate([
+                {
+                    $match: {
+                        userId: new mongoose.Types.ObjectId(String(userId)),
+                        category: category.trim(),
+                        date: { $gte: startOfMonth, $lte: endOfMonth }
+                    }
+                },
+                {
+                    $group: {
+                        _id: null,
+                        total: { $sum: "$amount" }
+                    }
+                }
+            ]);
+
+            const totalSpent = monthlyExpenses[0]?.total || 0;
+            budgetWarning = {
+                hasBudget: true,
+                limit: budget.amount,
+                spent: totalSpent,
+                exceeded: totalSpent > budget.amount,
+                percentUsed: (totalSpent / budget.amount) * 100
+            };
+        }
+
+        res.status(200).json({
+            ...newExpense.toObject(),
+            budgetWarning
+        });
     } catch (error) {
-        res.status(500).json({message: "Server error"})
+        res.status(500).json({message: "Server error", error: error.message})
     }
 };
 
