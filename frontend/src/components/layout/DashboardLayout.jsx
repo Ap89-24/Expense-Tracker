@@ -2,6 +2,7 @@ import React, { useContext } from 'react'
 import { UserContext } from '../../context/UserContext'
 import Navbar from "./Navbar"
 import SideMenu from "./SideMenu"
+import AiAdvisorWidget from "../Dashboard/AiAdvisorWidget"
 
 const DashboardLayout = ({children , activeMenu}) => {
     const { user } = useContext(UserContext)
@@ -16,6 +17,7 @@ const DashboardLayout = ({children , activeMenu}) => {
         </div>
 
         <div className="grow px-6 py-6 md:px-8 max-w-7xl mx-auto w-full overflow-hidden">{children}</div>
+        <AiAdvisorWidget />
         </div>
     )}
 

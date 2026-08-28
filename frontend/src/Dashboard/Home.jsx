@@ -15,7 +15,6 @@ import ExpenseTransactions from '../components/Dashboard/ExpenseTransactions';
 import Last30DaysExpenses from '../components/Dashboard/Last30DaysExpenses';
 import RecentIncomeWithChart from '../components/Dashboard/RecentIncomeWithChart';
 import RecentIncome from '../components/Dashboard/RecentIncome';
-import AiAdvisorWidget from '../components/Dashboard/AiAdvisorWidget';
 
 const Home = () => {
   useUserAuth();
@@ -125,7 +124,6 @@ const Home = () => {
           </div>
         </div>
       </div>
-      <AiAdvisorWidget />
     </DashboardLayout>
   )
 }
