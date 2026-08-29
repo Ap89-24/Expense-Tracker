@@ -156,3 +156,189 @@ html.lenis, html.lenis body {
 .lenis.lenis-smooth iframe {
   pointer-events: none;
 }
+
+/* Premium Footer CSS (Sheryians Inspired Ultra-Premium Rebuild) */
+.footer-spotlight-container {
+  --mouse-x: 50%;
+  --mouse-y: 50%;
+  position: relative;
+}
+
+.footer-spotlight-text {
+  font-family: var(--font-display);
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(248, 250, 252, 0.1);
+  background-image: radial-gradient(
+    circle 180px at var(--mouse-x) var(--mouse-y),
+    #ff6b35 0%,
+    #ffb703 55%,
+    transparent 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  transition: -webkit-text-stroke 0.4s ease, filter 0.4s ease;
+}
+
+.footer-spotlight-text:hover {
+  -webkit-text-stroke: 1.5px rgba(248, 250, 252, 0.35);
+  filter: drop-shadow(0 0 12px rgba(255, 107, 53, 0.18));
+}
+
+/* Fallback sweep for mobile / touch devices */
+.footer-spotlight-text.mobile-sweep {
+  background-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 107, 53, 0.15) 20%,
+    #ff6b35 40%,
+    #ffb703 60%,
+    #ff6b35 80%,
+    rgba(255, 183, 3, 0.15) 90%,
+    transparent 100%
+  );
+  background-size: 200% 100%;
+  -webkit-text-stroke: 1.5px rgba(248, 250, 252, 0.15);
+  animation: mobile-sweep-anim 5.5s linear infinite;
+  transition: none;
+}
+
+.footer-spotlight-text.mobile-sweep:hover {
+  -webkit-text-stroke: 1.5px rgba(248, 250, 252, 0.4);
+}
+
+@keyframes mobile-sweep-anim {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+/* Custom background trailing cursor glow */
+.footer-glow-cursor {
+  position: absolute;
+  width: 380px;
+  height: 380px;
+  background: radial-gradient(
+    circle,
+    rgba(255, 107, 53, 0.1) 0%,
+    rgba(255, 183, 3, 0.03) 50%,
+    transparent 100%
+  );
+  border-radius: 50%;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  z-index: 0;
+  transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  opacity: 0;
+}
+
+.footer-spotlight-container:hover .footer-glow-cursor {
+  opacity: 1;
+}
+
+/* Floating background vectors */
+@keyframes float-vector-1 {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-20px) rotate(8deg);
+  }
+}
+
+@keyframes float-vector-2 {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(18px) rotate(-12deg);
+  }
+}
+
+@keyframes float-vector-3 {
+  0%, 100% {
+    transform: translateY(0px) scale(1);
+  }
+  50% {
+    transform: translateY(-12px) scale(1.08);
+  }
+}
+
+.animate-float-vector-1 {
+  animation: float-vector-1 9s ease-in-out infinite;
+}
+
+.animate-float-vector-2 {
+  animation: float-vector-2 11s ease-in-out infinite;
+}
+
+.animate-float-vector-3 {
+  animation: float-vector-3 8s ease-in-out infinite;
+}
+
+/* Modern Numbered Navigation Links */
+.footer-nav-link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: #94a3b8;
+  text-transform: uppercase;
+  transition: all 0.3s ease;
+}
+
+.footer-nav-link span.nav-index {
+  font-size: 10px;
+  font-weight: 800;
+  color: rgba(255, 107, 53, 0.4);
+  transition: color 0.3s ease;
+}
+
+.footer-nav-link:hover {
+  color: #f8fafc;
+  transform: translateX(4px);
+}
+
+.footer-nav-link:hover span.nav-index {
+  color: #ff6b35;
+}
+
+/* Social media icon wrapper hover states */
+.social-icon-wrapper {
+  position: relative;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.social-icon-wrapper:hover {
+  transform: translateY(-5px);
+}
+
+.social-icon-github:hover {
+  color: #f8fafc;
+  border-color: rgba(248, 250, 252, 0.4);
+  box-shadow: 0 0 15px rgba(248, 250, 252, 0.15);
+}
+
+.social-icon-linkedin:hover {
+  color: #0a66c2;
+  border-color: rgba(10, 102, 194, 0.4);
+  box-shadow: 0 0 15px rgba(10, 102, 194, 0.25);
+}
+
+.social-icon-youtube:hover {
+  color: #ff0000;
+  border-color: rgba(255, 0, 0, 0.4);
+  box-shadow: 0 0 15px rgba(255, 0, 0, 0.25);
+}
+
+.social-icon-twitter:hover {
+  color: #1da1f2;
+  border-color: rgba(29, 161, 242, 0.4);
+  box-shadow: 0 0 15px rgba(29, 161, 242, 0.25);
+}

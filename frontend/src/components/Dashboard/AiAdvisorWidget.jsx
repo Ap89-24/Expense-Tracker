@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from "react";
+import { createPortal } from "react-dom";
 import axiosInstance from "../../utils/axiosInstance";
 import { API_PATHS } from "../../utils/apiPaths";
 import { addThousandsSeparator } from "../../utils/helper";
@@ -81,7 +82,7 @@ const AiAdvisorWidget = () => {
 
   const toggleWidget = () => setIsOpen(!isOpen);
 
-  return (
+  return createPortal(
     <>
       {/* Floating Action Button */}
       <button
@@ -224,7 +225,8 @@ const AiAdvisorWidget = () => {
           </button>
         </div>
       </div>
-    </>
+    </>,
+    document.body
   );
 };
 
