@@ -1,9 +1,9 @@
 import React, { useState, useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
-import { 
-  LuArrowUp, 
-  LuGithub, 
-  LuLinkedin 
+import {
+  LuArrowUp,
+  LuGithub,
+  LuLinkedin
 } from "react-icons/lu";
 
 const Footer = () => {
@@ -14,7 +14,7 @@ const Footer = () => {
   // Detect touch devices to toggle automatic shimmer sweep
   useEffect(() => {
     const detectDevice = () => {
-      const hasTouch = 
+      const hasTouch =
         ("ontouchstart" in window) ||
         (navigator.maxTouchPoints > 0) ||
         (navigator.msMaxTouchPoints > 0);
@@ -29,7 +29,7 @@ const Footer = () => {
   // Cursor & Spotlight Tracking Handler
   const handleMouseMove = (e) => {
     if (isMobile || !containerRef.current) return;
-    
+
     const rect = containerRef.current.getBoundingClientRect();
     const x = e.clientX - rect.left;
     const y = e.clientY - rect.top;
@@ -68,7 +68,7 @@ const Footer = () => {
   };
 
   return (
-    <footer 
+    <footer
       ref={containerRef}
       onMouseMove={handleMouseMove}
       onTouchMove={handleTouchMove}
@@ -76,7 +76,7 @@ const Footer = () => {
     >
       {/* 1. Custom Trailing Glow Cursor Orb (Desktop Only) */}
       {!isMobile && (
-        <div 
+        <div
           ref={glowRef}
           className="footer-glow-cursor"
           style={{ left: "50%", top: "50%" }}
@@ -117,10 +117,9 @@ const Footer = () => {
           <span className="text-[9px] md:text-[11px] uppercase tracking-[0.5em] text-[#ff6b35]/60 font-black mb-3.5">
             Take Control of Your Wealth
           </span>
-          <h1 
-            className={`footer-spotlight-text font-black tracking-tighter text-[9.5vw] sm:text-[8vw] lg:text-[7vw] leading-none uppercase select-none transition-all duration-300 ${
-              isMobile ? "mobile-sweep" : ""
-            }`}
+          <h1
+            className={`footer-spotlight-text font-black tracking-tighter text-[9.5vw] sm:text-[8vw] lg:text-[7vw] leading-none uppercase select-none transition-all duration-300 ${isMobile ? "mobile-sweep" : ""
+              }`}
           >
             Expense Tracker
           </h1>
@@ -130,7 +129,7 @@ const Footer = () => {
       {/* 3. Structured Footer Content */}
       <div className="max-w-7xl mx-auto px-6 py-14 md:py-20 relative z-10">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-12 items-start">
-          
+
           {/* Logo & Description Column (Left) */}
           <div className="md:col-span-5 flex flex-col space-y-6">
             <div className="flex items-center gap-3">
@@ -138,7 +137,7 @@ const Footer = () => {
                 Expense Tracker
               </span>
             </div>
-            
+
             <p className="text-slate-400 text-xs md:text-sm leading-relaxed max-w-sm">
               Control your money before it controls you. Access interactive charts, instant transaction categorization, AI wealth insights, and smart budgets in one unified space.
             </p>
@@ -185,26 +184,26 @@ const Footer = () => {
               Connect Hub
             </h4>
             <div className="flex gap-3">
-              <a 
-                href="https://github.com/Ap89-24" 
-                target="_blank" 
-                rel="noreferrer" 
+              <a
+                href="https://github.com/Ap89-24"
+                target="_blank"
+                rel="noreferrer"
                 className="social-icon-wrapper social-icon-github w-10 h-10 rounded-xl border border-white/5 flex items-center justify-center text-slate-400 bg-white/[0.01] hover:bg-white/[0.03] transition-all"
                 aria-label="GitHub"
               >
                 <LuGithub className="w-4.5 h-4.5" />
               </a>
-              <a 
-                href="https://www.linkedin.com/in/aman-patel-7098b8282/" 
-                target="_blank" 
-                rel="noreferrer" 
+              <a
+                href="https://www.linkedin.com/in/aman-patel-7098b8282/"
+                target="_blank"
+                rel="noreferrer"
                 className="social-icon-wrapper social-icon-linkedin w-10 h-10 rounded-xl border border-white/5 flex items-center justify-center text-slate-400 bg-white/[0.01] hover:bg-white/[0.03] transition-all"
                 aria-label="LinkedIn"
               >
                 <LuLinkedin className="w-4.5 h-4.5" />
               </a>
             </div>
-            
+
             <p className="text-slate-500 text-[11px] leading-relaxed">
               Stay in touch. Follow our feeds for design patterns, release logs, and smart budget advice.
             </p>

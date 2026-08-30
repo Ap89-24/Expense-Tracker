@@ -2,6 +2,8 @@
 
 Expense Tracker is a premium, full-stack personal finance management web application designed to help users log, track, and analyze their income and expenses. The application boasts a sleek dark-themed UI, fluid animations powered by GSAP, charts powered by Recharts, and smooth momentum scrolling via Lenis.
 
+> 📖 **Read the Deep-Dive Article:** Check out the comprehensive [project article](ARTICLE.md) detailing the AI integration, systems architecture, and Kubernetes/DevOps deployment pipeline.
+
 ---
 
 ## 📸 Visual Gallery
