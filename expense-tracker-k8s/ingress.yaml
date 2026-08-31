@@ -3,9 +3,13 @@ kind: Ingress
 metadata:
   name: expense-tracker-ingress
   namespace: expense-tracker
+  annotations:
+    nginx.ingress.kubernetes.io/rewrite-target: /
+    nginx.ingress.kubernetes.io/ssl-redirect: "false"
 spec:
   ingressClassName: traefik
   rules:
+    - host: expense-tracker.com
     - http:
         paths:
           - path: /api
