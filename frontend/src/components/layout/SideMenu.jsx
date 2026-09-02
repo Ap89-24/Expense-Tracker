@@ -3,6 +3,7 @@ import {SIDE_MENU_DATA} from "../../utils/data"
 import { UserContext } from '../../context/UserContext'
 import { useNavigate } from 'react-router-dom';
 import CharAvatar from '../Cards/CharAvatar';
+import ProductHuntBadge from '../common/ProductHuntBadge';
 
 const SideMenu = ({activeMenu}) => {
   const {user , clearUser} = useContext(UserContext);
@@ -100,6 +101,12 @@ const SideMenu = ({activeMenu}) => {
           );
         })}
       </nav>
+
+      {/* Product Hunt Badge */}
+      <div className="mt-8 pt-6 border-t border-white/5 flex flex-col items-center justify-center gap-2">
+        <span className="text-[9px] font-bold text-slate-400 uppercase tracking-widest">Featured on</span>
+        <ProductHuntBadge width={200} height={43} />
+      </div>
     </div>
   );
   

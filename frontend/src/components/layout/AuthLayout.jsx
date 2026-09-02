@@ -1,5 +1,6 @@
 import React from 'react'
 import { LuTrendingUpDown, LuArrowUpRight, LuArrowDownLeft, LuWallet, LuTrendingUp } from 'react-icons/lu';
+import ProductHuntBadge from '../common/ProductHuntBadge';
 
 const AuthLayout = ({children}) => {
   return (
@@ -64,8 +65,11 @@ const AuthLayout = ({children}) => {
           
           {/* Tagline section */}
           <div className="space-y-3">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#ff6b35]/10 border border-[#ff6b35]/25 text-xs text-[#ff6b35] font-bold tracking-wide uppercase">
-              <LuTrendingUp className="w-3.5 h-3.5" /> Smart Wealth Tracking
+            <div className="flex items-center justify-between flex-wrap gap-2">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#ff6b35]/10 border border-[#ff6b35]/25 text-xs text-[#ff6b35] font-bold tracking-wide uppercase">
+                <LuTrendingUp className="w-3.5 h-3.5" /> Smart Wealth Tracking
+              </div>
+              <ProductHuntBadge width={200} height={43} />
             </div>
             <h1 className="text-3xl lg:text-4xl font-extrabold text-white leading-tight">
               Control your money <br />

@@ -6,6 +6,7 @@ import { validateEmail } from '../../utils/helper.js';
 import axiosInstance from '../../utils/axiosInstance.js';
 import { API_PATHS } from '../../utils/apiPaths.js';
 import { UserContext } from '../../context/UserContext.jsx';
+import ProductHuntBadge from '../../components/common/ProductHuntBadge.jsx';
 
 const Login = () => {
   const [email , setEmail] = useState("");
@@ -111,6 +112,13 @@ const Login = () => {
             SignUp
             </Link>
           </p>
+
+          <div className="mt-6 pt-5 border-t border-white/10 flex flex-col items-center justify-center gap-2.5 animate-item">
+            <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">
+              Featured On Product Hunt
+            </span>
+            <ProductHuntBadge />
+          </div>
         </form>
       </div>
     </div>

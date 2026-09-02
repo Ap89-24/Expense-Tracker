@@ -8,6 +8,7 @@ import axiosInstance from '../../utils/axiosInstance.js';
 import { API_PATHS } from '../../utils/apiPaths.js';
 import { UserContext } from '../../context/UserContext.jsx';
 import uploadImage from '../../utils/uploadImage.js';
+import ProductHuntBadge from '../../components/common/ProductHuntBadge.jsx';
 
 const SignUp = () => {
   const [profilePic , setProfilePic] = useState(null);
@@ -94,12 +95,12 @@ const SignUp = () => {
               Create an Account
         </h3>
         <p className="text-sm text-slate-400 mb-6 font-medium animate-item">Join us today by entering your details below</p>
- 
+
         <form onSubmit={handleSignUp}>
           <div className="animate-item flex justify-center mb-6">
             <ProfilePhotoSelector image={profilePic} setImage={setProfilePic} />
           </div>
- 
+
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="animate-item">
               <Input
@@ -131,7 +132,7 @@ const SignUp = () => {
               />
             </div>
           </div>
- 
+
           {error && <p className="text-rose-500 text-xs font-semibold pt-3.5 animate-item">{error}</p>}
        
           <div className="animate-item mt-6">
@@ -139,13 +140,20 @@ const SignUp = () => {
              SIGN UP
             </button>
           </div>
- 
+
           <p className="text-[13px] text-slate-400 mt-5 text-center font-medium animate-item">
             Already have an account?{" "}
             <Link className="font-bold text-[#ff6b35] hover:text-[#ffb703] underline transition-colors" to="/login">
             Login
             </Link>
           </p>
+
+          <div className="mt-6 pt-5 border-t border-white/10 flex flex-col items-center justify-center gap-2.5 animate-item">
+            <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">
+              Featured On Product Hunt
+            </span>
+            <ProductHuntBadge />
+          </div>
         </form>
       </div>
     </div>
