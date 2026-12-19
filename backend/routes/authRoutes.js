@@ -16,14 +16,18 @@ router.post("/login" , loginUser);
 
 router.get("/getUser" , protect , getUserInfo);
 
-router.post("/upload-image" , upload.single("image") , (req , res) => {
-    if (!req.file) {
-        return res.status(400).json({message: "No file uploaded"})
-    }
-    const imageUrl = `${req.protocol}://${req.get("host")}/uploads/${
-    req.file.filename
-    }`;
-    res.status(200).json({imageUrl})
-})
+router.post("/upload-image", (req, res) => {
+    upload.single("image")(req, res, (err) => {
+        if (err) {
+            return res.status(400).json({ message: err.message || "Image upload failed" });
+        }
+        if (!req.file) {
+            return res.status(400).json({ message: "No file uploaded" });
+        }
+        const base64 = req.file.buffer.toString("base64");
+        const imageUrl = `data:${req.file.mimetype};base64,${base64}`;
+        res.status(200).json({ imageUrl });
+    });
+});
 
 module.exports = router;
