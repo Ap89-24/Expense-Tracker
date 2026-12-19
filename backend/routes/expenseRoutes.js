@@ -1,13 +1,15 @@
 const express = require("express");
 
+const expenseControllerMod = require("../controllers/expenseController");
 const {
     addExpense,
     getAllExpense,
     deleteExpense,
     downloadExpenseExcel
-} = require("../controllers/expenseController");
+} = expenseControllerMod.default || expenseControllerMod;
 
-const { protect } = require("../middlewares/authMiddleware");
+const authMiddlewareMod = require("../middlewares/authMiddleware");
+const { protect } = authMiddlewareMod.default || authMiddlewareMod;
 
 const router = express.Router();
 

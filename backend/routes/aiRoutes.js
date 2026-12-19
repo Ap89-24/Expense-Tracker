@@ -1,6 +1,8 @@
 const express = require("express");
-const { getAiInsights } = require("../controllers/aiController");
-const { protect } = require("../middlewares/authMiddleware");
+const aiControllerMod = require("../controllers/aiController");
+const { getAiInsights } = aiControllerMod.default || aiControllerMod;
+const authMiddlewareMod = require("../middlewares/authMiddleware");
+const { protect } = authMiddlewareMod.default || authMiddlewareMod;
 
 const router = express.Router();
 

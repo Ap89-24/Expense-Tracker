@@ -1,6 +1,8 @@
 const express = require("express");
-const { setBudget, getBudgets, deleteBudget } = require("../controllers/budgetController");
-const { protect } = require("../middlewares/authMiddleware");
+const budgetControllerMod = require("../controllers/budgetController");
+const { setBudget, getBudgets, deleteBudget } = budgetControllerMod.default || budgetControllerMod;
+const authMiddlewareMod = require("../middlewares/authMiddleware");
+const { protect } = authMiddlewareMod.default || authMiddlewareMod;
 
 const router = express.Router();
 

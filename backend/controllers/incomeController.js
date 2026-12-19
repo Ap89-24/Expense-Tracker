@@ -1,10 +1,9 @@
-const xlsx = require("xlsx");
 const Income = require("../models/Income");
 
 
 // Add income Source...
 
-exports.addIncome = async (req , res) => {
+const addIncome = async (req , res) => {
     const userId = req.user.id;
 
     try {
@@ -32,7 +31,7 @@ exports.addIncome = async (req , res) => {
 
 // Get all income Source...
 
-exports.getAllIncome = async (req , res) => {
+const getAllIncome = async (req , res) => {
     const userId = req.user.id;
 
     try {
@@ -46,7 +45,7 @@ exports.getAllIncome = async (req , res) => {
 
 // Delete income Source...
 
-exports.deleteIncome = async (req , res) => {
+const deleteIncome = async (req , res) => {
 
     try {
         await Income.findByIdAndDelete(req.params.id);
@@ -58,10 +57,11 @@ exports.deleteIncome = async (req , res) => {
 
 // Download Excel...
 
-exports.downloadIncomeExcel = async (req , res) => {
+const downloadIncomeExcel = async (req , res) => {
     const userId = req.user.id;
 
     try {
+        const xlsx = require("xlsx");
         const income = await Income.find({userId}).sort({date: -1});
 
         //Prepare data for Excel...
@@ -81,4 +81,11 @@ exports.downloadIncomeExcel = async (req , res) => {
     } catch (error) {
         res.status(500).json({message: "server error"}); 
     }
+};
+
+module.exports = {
+    addIncome,
+    getAllIncome,
+    deleteIncome,
+    downloadIncomeExcel,
 };

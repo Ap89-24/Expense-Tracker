@@ -1,12 +1,15 @@
 const express = require("express");
-const { protect } = require("../middlewares/authMiddleware")
+const authMiddlewareMod = require("../middlewares/authMiddleware");
+const { protect } = authMiddlewareMod.default || authMiddlewareMod;
 
+const authControllerMod = require("../controllers/authController");
 const {
     registerUser,
     loginUser,
     getUserInfo,
-} = require("../controllers/authController");
-const upload = require("../middlewares/uploadmiddleware");
+} = authControllerMod.default || authControllerMod;
+const uploadMod = require("../middlewares/uploadmiddleware");
+const upload = uploadMod.default || uploadMod;
 
 const router = express.Router();
 

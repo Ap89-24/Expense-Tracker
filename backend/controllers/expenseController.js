@@ -1,12 +1,11 @@
 const mongoose = require("mongoose");
-const xlsx = require("xlsx");
 const Expense = require("../models/Expense");
 const Budget = require("../models/Budget");
 
 
 // Add expense Source...
 
-exports.addExpense = async (req , res) => {
+const addExpense = async (req , res) => {
     const userId = req.user.id;
 
     try {
@@ -79,7 +78,7 @@ exports.addExpense = async (req , res) => {
 
 // Get all expense Source...
 
-exports.getAllExpense = async (req , res) => {
+const getAllExpense = async (req , res) => {
     const userId = req.user.id;
 
     try {
@@ -93,7 +92,7 @@ exports.getAllExpense = async (req , res) => {
 
 // Delete expense Source...
 
-exports.deleteExpense = async (req , res) => {
+const deleteExpense = async (req , res) => {
     try {
         await Expense.findByIdAndDelete(req.params.id);
         res.json({message: "Expense deleted successfully"})
@@ -104,10 +103,11 @@ exports.deleteExpense = async (req , res) => {
 
 // Download Excel...
 
-exports.downloadExpenseExcel = async (req , res) => {
+const downloadExpenseExcel = async (req , res) => {
     const userId = req.user.id;
 
     try {
+        const xlsx = require("xlsx");
         const expense = await Expense.find({userId}).sort({date: -1});
 
         //Prepare data for Excel...
@@ -127,4 +127,11 @@ exports.downloadExpenseExcel = async (req , res) => {
     } catch (error) {
         res.status(500).json({message: "server error"}); 
     }
+};
+
+module.exports = {
+    addExpense,
+    getAllExpense,
+    deleteExpense,
+    downloadExpenseExcel,
 };

@@ -1,13 +1,15 @@
 const express = require("express");
 
+const incomeControllerMod = require("../controllers/incomeController");
 const {
     addIncome,
     getAllIncome,
     deleteIncome,
     downloadIncomeExcel
-} = require("../controllers/incomeController");
+} = incomeControllerMod.default || incomeControllerMod;
 
-const { protect } = require("../middlewares/authMiddleware");
+const authMiddlewareMod = require("../middlewares/authMiddleware");
+const { protect } = authMiddlewareMod.default || authMiddlewareMod;
 
 const router = express.Router();
 

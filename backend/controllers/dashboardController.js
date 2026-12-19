@@ -4,7 +4,7 @@ const {isValidObjectId , Types} = require("mongoose");
 
 // Dashboard Data...
 
-exports. getDashboardData = async (req,res) => {
+const getDashboardData = async (req,res) => {
     try {
         const userId = req.user.id;
         const userObjectId = new Types.ObjectId(String(userId));
@@ -82,4 +82,6 @@ exports. getDashboardData = async (req,res) => {
     } catch (error) {
        res.status(500).json({message: "Server Error" , error}); 
     }
-}
+};
+
+module.exports = { getDashboardData };
