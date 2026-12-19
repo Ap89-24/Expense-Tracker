@@ -1,11 +1,12 @@
 const mongoose = require("mongoose");
+const xlsx = require("xlsx");
 const Expense = require("../models/Expense");
 const Budget = require("../models/Budget");
 
 
 // Add expense Source...
 
-const addExpense = async (req , res) => {
+exports.addExpense = async (req , res) => {
     const userId = req.user.id;
 
     try {
@@ -78,7 +79,7 @@ const addExpense = async (req , res) => {
 
 // Get all expense Source...
 
-const getAllExpense = async (req , res) => {
+exports.getAllExpense = async (req , res) => {
     const userId = req.user.id;
 
     try {
@@ -92,7 +93,7 @@ const getAllExpense = async (req , res) => {
 
 // Delete expense Source...
 
-const deleteExpense = async (req , res) => {
+exports.deleteExpense = async (req , res) => {
     try {
         await Expense.findByIdAndDelete(req.params.id);
         res.json({message: "Expense deleted successfully"})
@@ -103,11 +104,10 @@ const deleteExpense = async (req , res) => {
 
 // Download Excel...
 
-const downloadExpenseExcel = async (req , res) => {
+exports.downloadExpenseExcel = async (req , res) => {
     const userId = req.user.id;
 
     try {
-        const xlsx = require("xlsx");
         const expense = await Expense.find({userId}).sort({date: -1});
 
         //Prepare data for Excel...
@@ -120,18 +120,9 @@ const downloadExpenseExcel = async (req , res) => {
         const wb = xlsx.utils.book_new();
         const ws = xlsx.utils.json_to_sheet(data);
         xlsx.utils.book_append_sheet(wb , ws , "Expense");
-        const buffer = xlsx.write(wb, { type: "buffer", bookType: "xlsx" });
-        res.setHeader("Content-Disposition", 'attachment; filename="expense_details.xlsx"');
-        res.setHeader("Content-Type", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
-        res.send(buffer);
+        xlsx.writeFile(wb , "expense_details.xlsx");
+        res.download("expense_details.xlsx");
     } catch (error) {
         res.status(500).json({message: "server error"}); 
     }
-};
-
-module.exports = {
-    addExpense,
-    getAllExpense,
-    deleteExpense,
-    downloadExpenseExcel,
 };

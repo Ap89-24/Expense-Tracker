@@ -11,7 +11,7 @@ try {
     console.warn("@google/generative-ai package is not installed. Running in template-based fallback mode.");
 }
 
-const getAiInsights = async (req, res) => {
+exports.getAiInsights = async (req, res) => {
     const userId = req.user.id;
     const userObjectId = new mongoose.Types.ObjectId(String(userId));
 
@@ -206,5 +206,3 @@ const getAiInsights = async (req, res) => {
         res.status(500).json({ message: "Server error generating insights", error: error.message });
     }
 };
-
-module.exports = { getAiInsights };

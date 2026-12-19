@@ -5,8 +5,7 @@
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
-    "dev": "nodemon server.js",
-    "build": "esbuild server.js --bundle --platform=node --format=cjs --outfile=dist/server.js --external:kerberos --external:@mongodb-js/zstd --external:@aws-sdk/credential-providers --external:gcp-metadata --external:snappy --external:socks --external:aws4 --external:mongodb-client-encryption"
+    "dev": "nodemon server.js"
   },
   "keywords": [],
   "author": "",
@@ -24,7 +23,6 @@
     "xlsx": "^0.18.5"
   },
   "devDependencies": {
-    "esbuild": "^0.28.2",
     "nodemon": "^3.1.9"
   }
 }

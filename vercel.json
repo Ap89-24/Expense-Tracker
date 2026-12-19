@@ -3,19 +3,11 @@
   "services": {
     "backend": {
       "root": "backend",
-      "framework": "express",
-      "buildCommand": "npm run build",
-      "entrypoint": "vercel.js"
+      "framework": "express"
     },
     "frontend": {
       "root": "frontend",
-      "framework": "vite",
-      "rewrites": [
-        {
-          "source": "/(.*)",
-          "destination": "/index.html"
-        }
-      ]
+      "framework": "vite"
     }
   },
   "rewrites": [

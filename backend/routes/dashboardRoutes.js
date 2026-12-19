@@ -1,8 +1,6 @@
 const express = require("express");
-const authMiddlewareMod = require("../middlewares/authMiddleware");
-const { protect } = authMiddlewareMod.default || authMiddlewareMod;
-const dashboardControllerMod = require("../controllers/dashboardController");
-const { getDashboardData } = dashboardControllerMod.default || dashboardControllerMod;
+const { protect } = require("../middlewares/authMiddleware");
+const { getDashboardData } = require("../controllers/dashboardController");
 
 const router = express.Router();
 

@@ -8,7 +8,7 @@ const generateToken = (id) => {
 
 //Register User...
 
-const registerUser = async (req,res) => {
+exports.registerUser = async (req,res) => {
     const {fullName, email, password, profileImageUrl} = req.body || {}
     //Validation : Check for missing fields
     if (!fullName || !email || !password) {
@@ -44,7 +44,7 @@ const registerUser = async (req,res) => {
 
 //login User...
 
-const loginUser = async (req,res) => {
+exports.loginUser = async (req,res) => {
 
   const { email , password } = req.body;
   if(!email || !password){
@@ -69,7 +69,7 @@ const loginUser = async (req,res) => {
 
 //Get User Info...
 
-const getUserInfo = async (req,res) => {
+exports.getUserInfo = async (req,res) => {
   try {
     const user = await User.findById(req.user.id).select("-password");
     if (!user) {
@@ -81,10 +81,4 @@ const getUserInfo = async (req,res) => {
     .status(500)
     .json({message: "Error in login user", error: err.message});
   }
-};
-
-module.exports = {
-    registerUser,
-    loginUser,
-    getUserInfo,
 };

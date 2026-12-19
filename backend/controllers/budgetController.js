@@ -3,7 +3,7 @@ const Budget = require("../models/Budget");
 const Expense = require("../models/Expense");
 
 // Set or update a budget
-const setBudget = async (req, res) => {
+exports.setBudget = async (req, res) => {
     const userId = req.user.id;
     const { category, amount } = req.body;
 
@@ -24,7 +24,7 @@ const setBudget = async (req, res) => {
 };
 
 // Get all budgets with spent amount for the current month
-const getBudgets = async (req, res) => {
+exports.getBudgets = async (req, res) => {
     const userId = req.user.id;
     const userObjectId = new mongoose.Types.ObjectId(String(userId));
 
@@ -85,17 +85,11 @@ const getBudgets = async (req, res) => {
 };
 
 // Delete budget
-const deleteBudget = async (req, res) => {
+exports.deleteBudget = async (req, res) => {
     try {
         await Budget.findByIdAndDelete(req.params.id);
         res.status(200).json({ message: "Budget deleted successfully" });
     } catch (error) {
         res.status(500).json({ message: "Server error deleting budget", error: error.message });
     }
-};
-
-module.exports = {
-    setBudget,
-    getBudgets,
-    deleteBudget,
 };

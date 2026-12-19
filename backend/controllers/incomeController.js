@@ -1,9 +1,10 @@
+const xlsx = require("xlsx");
 const Income = require("../models/Income");
 
 
 // Add income Source...
 
-const addIncome = async (req , res) => {
+exports.addIncome = async (req , res) => {
     const userId = req.user.id;
 
     try {
@@ -31,7 +32,7 @@ const addIncome = async (req , res) => {
 
 // Get all income Source...
 
-const getAllIncome = async (req , res) => {
+exports.getAllIncome = async (req , res) => {
     const userId = req.user.id;
 
     try {
@@ -45,7 +46,7 @@ const getAllIncome = async (req , res) => {
 
 // Delete income Source...
 
-const deleteIncome = async (req , res) => {
+exports.deleteIncome = async (req , res) => {
 
     try {
         await Income.findByIdAndDelete(req.params.id);
@@ -57,11 +58,10 @@ const deleteIncome = async (req , res) => {
 
 // Download Excel...
 
-const downloadIncomeExcel = async (req , res) => {
+exports.downloadIncomeExcel = async (req , res) => {
     const userId = req.user.id;
 
     try {
-        const xlsx = require("xlsx");
         const income = await Income.find({userId}).sort({date: -1});
 
         //Prepare data for Excel...
@@ -74,18 +74,9 @@ const downloadIncomeExcel = async (req , res) => {
         const wb = xlsx.utils.book_new();
         const ws = xlsx.utils.json_to_sheet(data);
         xlsx.utils.book_append_sheet(wb , ws , "Income");
-        const buffer = xlsx.write(wb, { type: "buffer", bookType: "xlsx" });
-        res.setHeader("Content-Disposition", 'attachment; filename="income_details.xlsx"');
-        res.setHeader("Content-Type", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
-        res.send(buffer);
+        xlsx.writeFile(wb , "income_details.xlsx");
+        res.download("income_details.xlsx");
     } catch (error) {
         res.status(500).json({message: "server error"}); 
     }
-};
-
-module.exports = {
-    addIncome,
-    getAllIncome,
-    deleteIncome,
-    downloadIncomeExcel,
 };

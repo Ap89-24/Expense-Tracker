@@ -72,10 +72,8 @@ const SignUp = () => {
           navigate("/dashboard");
         }
        } catch (error) {
-        if (error.response?.data?.message) {
+        if(error.response && error.response.data.message) {
           setError(error.response.data.message);
-        } else if (error.response) {
-          setError(`Server error (${error.response.status}). Please try again.`);
         } else {
           setError("Something went wrong. Please try again.");
         }
