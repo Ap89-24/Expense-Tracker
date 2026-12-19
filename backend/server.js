@@ -54,7 +54,7 @@ app.use("/api/v1/ai" , aiRoutes);
 app.use("/uploads" , express.static(path.join(__dirname , "uploads")));
 
 // Only bind to a port when run directly (e.g., local dev / Docker), not on Vercel serverless
-if (require.main === module) {
+if (!process.env.VERCEL && require.main === module) {
     const PORT = process.env.PORT || 5000;
     connectDB()
         .catch(() => {})
